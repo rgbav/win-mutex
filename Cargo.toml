@@ -1,0 +1,12 @@
+[package]
+name = "win-mutex"
+version = "0.1.0"
+edition = "2024"
+authors = ["Ruben Grabovski"]
+description = "A simple wrapper to create and lock Windows system mutexes."
+repository = "https://github.com/rgbav/win-mutex"
+license = "MIT"
+
+[dependencies]
+windows = { version = "0.62.2", features = ["Win32_Foundation", "Win32_System_Threading","Win32_Security", "Win32_System_Memory"] }
+thiserror = "2.0.18"
