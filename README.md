@@ -22,14 +22,15 @@ win-mutex = { git = "https://github.com/rgbav/win-mutex" }
 ### Basic example
 
 ```rust
-use win_mutex::{WinSystemMutex, MutexIdentifier};
+use win_mutex::{WinSystemMutex, MutexIdentifier, LockTimeout};
+use std::time::Duration;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Create (or open) a global, machine-wide named mutex
     let mutex = WinSystemMutex::new(MutexIdentifier::Global("MyAppMutex".to_string()))?;
 
     // Try to acquire the lock, waiting up to 5 seconds
-    let _guard = mutex.try_lock(Some(5000))?;
+    let _guard = mutex.try_lock(LockTimeout::After(Duration::from_secs(5)))?;
 
     println!("Mutex acquired – only one instance can be here at a time.");
 
@@ -44,14 +45,15 @@ A common use-case is preventing multiple instances of an application from runnin
 
 ```rust
 use std::process::exit;
-use win_mutex::{WaitError, WinSystemMutex, MutexIdentifier};
+use std::time::Duration;
+use win_mutex::{LockTimeout, WaitError, WinSystemMutex, MutexIdentifier};
 
 fn main() {
     let mutex = WinSystemMutex::new(
         MutexIdentifier::Global("dcf25dfb-ed09-43a7-b3b5-83c0065e89f4".to_string())
     ).expect("Failed to create mutex");
 
-    match mutex.try_lock(Some(5000)) {
+    match mutex.try_lock(LockTimeout::After(Duration::from_secs(5))) {
         Ok(_guard) => {
             println!("Running as the only instance.");
             // ... application logic ...
