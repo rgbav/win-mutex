@@ -38,13 +38,12 @@ pub enum LockTimeout {
 }
 
 impl LockTimeout {
-    /// Converts to the millisecond value expected by `WaitForSingleObject`.
+    /// Converts to the millisecond value.
     pub(crate) fn as_millis_u32(&self) -> u32 {
         match self {
             LockTimeout::Immediate => 0,
             LockTimeout::After(d) => d.as_millis().min(u32::MAX as u128) as u32,
-            LockTimeout::Infinite => u32::MAX, // INFINITE
+            LockTimeout::Infinite => u32::MAX,
         }
     }
 }
-

@@ -27,8 +27,6 @@ impl Drop for WinSystemMutexGuard<'_> {
         unsafe {
             let _ = ReleaseMutex(self.mutex.handle);
         }
-
-        println!("Mutex released");
     }
 }
 
@@ -58,11 +56,13 @@ impl WinSystemMutex {
 
         let handle = unsafe {
             CreateMutexW(
-                None,                          // default security attributes
-                false,                         // do not acquire immediately
-                PCWSTR(name_utf16.as_ptr()),   // name
+            None, // default security attributes
+                false, // do not acquire immediately
+                PCWSTR(name_utf16.as_ptr()), // name
             )
         }?;
+
+        // TODO should the windows error be converted to an own type?
 
         Ok(Self { handle })
     }
@@ -239,5 +239,6 @@ mod tests {
         thread_acquired.wait();
         assert!(thread.join().unwrap(), "Expected to acquire mutex after guard was dropped");
     }
-}
 
+    // TODO test with multiple different users. Maybe only possible with integration test on Windows Server?
+}

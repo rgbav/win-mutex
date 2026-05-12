@@ -5,6 +5,6 @@ pub enum MutexIdentifier {
     /// Requires elevated privileges or appropriate ACL permissions.
     Global(String),
     
-    /// A mutex visible only to the current user session (fast user switching).
+    /// A mutex visible only to the current user session.
     Local(String),
 }

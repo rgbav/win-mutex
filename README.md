@@ -17,6 +17,9 @@ Add `win-mutex` to your `Cargo.toml`:
 win-mutex = { git = "https://github.com/rgbav/win-mutex" }
 ```
 
+> A crate may be provided in the future. 
+
+
 ## Usage
 
 ### Basic example
