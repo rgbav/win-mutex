@@ -1,8 +1,8 @@
 
 #[derive(Debug, thiserror::Error)]
 pub enum WaitError {
-    #[error("Timeout waiting for mutex")]
+    #[error("timeout waiting for mutex")]
     Timeout,
-    #[error("Failed to wait for mutex. Error code: {0}")]
+    #[error("failed to wait for mutex - error code: {0}")]
     Failed(u32),
 }
